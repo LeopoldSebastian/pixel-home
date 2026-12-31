@@ -10,6 +10,9 @@
 
 ## 发布
 
+连接 Git 仓库后，向 main 分支推送提交会触发 Workers Builds 构建和部署。
+
+
 核对账号和原有部署，执行 `node --test`、`node build.mjs` 和 `npx wrangler deploy --dry-run`。首次上线前配置完整的白名单与受众。已配置好 Secret 的主站，授权后可执行 `npm run deploy`。Workers Builds 使用仓库根目录，构建命令 npm run build，部署命令 npx wrangler deploy --keep-vars。回滚时在 personalpage 的 Deployments 选择已验证版本，保留 D1 和 Access。不要在回滚时删除存档。
 
 ## 线上验收与回滚
