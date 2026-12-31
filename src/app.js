@@ -71,10 +71,10 @@ const apps = [
   { id: "weather", name: "天气", file: "weather.app", icon: "sun" },
   { id: "about", name: "关于我", file: "contact.txt", icon: "computer" },
   { id: "music", name: "音乐", file: "music.app", icon: "music" },
-  { id: "clock", name: "时钟", file: "clock.app", icon: "clock" },
+  { id: "clock", name: "时钟", file: "timer.app", icon: "clock" },
   site.websites[0],
-  { id: "garden", name: "花园", file: "Garden", icon: "garden" },
-  { id: "watch", name: "钟表", file: "钟表.app", icon: "watch" },
+  { id: "garden", name: "花园", file: "garden", icon: "garden" },
+  { id: "watch", name: "钟表", file: "clock.app", icon: "watch" },
 ];
 site.websites.forEach((siteInfo) => {
   const window = element(
@@ -717,7 +717,7 @@ function status(message, error = false) {
 }
 async function fetchJSON(url, signal) {
   const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error("天气服务暂时无法响应");
+  if (!response.ok) throw new Error("暂时无法响应");
   return response.json();
 }
 let weatherRequest = 0;
@@ -892,7 +892,7 @@ $("#gps").onclick = () => {
   const button = $("#gps");
   button.disabled = true;
   button.textContent = "正在等待定位许可……";
-  status("正在定位。坐标仅发送给 Open-Meteo 查询天气。");
+  status("定位ing……");
   function resetButton() {
     button.disabled = false;
     button.textContent = "◎ 使用 GPS 定位";
@@ -1031,6 +1031,6 @@ if (["unavailable","denied","login"].includes(bootResult)) {
   history.replaceState(null, "", location.pathname);
   if (bootResult === "login") boot(true);
   else bootStatus.textContent = bootResult === "denied"
-    ? "邮箱验证未通过，请确认邀请或重试"
+    ? "邮箱验证未通过，请确认已被邀请或重试"
     : "邮箱服务暂未开通，请先使用游客登录";
 }
