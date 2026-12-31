@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS gardens (
+ account TEXT PRIMARY KEY, revision INTEGER NOT NULL, snapshot TEXT NOT NULL,
+ backup TEXT, lease TEXT NOT NULL, updated INTEGER NOT NULL,
+ bucket INTEGER NOT NULL, writes INTEGER NOT NULL, last_op TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS receipts (
+ account TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(account,operation)
+) WITHOUT ROWID;

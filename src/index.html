@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#253553" />
+    <meta
+      name="description"
+      content="S1N1STER 的像素桌面，收藏小网站与灵感。"
+    />
+    <title>S1N1STER · 像素桌面</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23bed9b4' d='M6 1h4v4h5v5h-5v5H6v-5H1V5h5z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="garden.css" />
+    <link rel="stylesheet" href="pixel-clock.css" />
+  </head>
+  <body class="locked">
+    <canvas id="wallpaper" aria-hidden="true"></canvas>
+    <div class="screen-texture" aria-hidden="true"></div>
+    <div id="workspace" inert>
+      <header class="menubar">
+        <button class="brand" id="home-menu" aria-controls="start-menu" aria-expanded="false">
+          <span>✦</span> <span id="brand-name">S1N1STER</span></button
+        ><span class="menu-caption">PERSONAL DESKTOP</span>
+        <div class="menu-right">
+          <button id="pet-toggle" title="切换宠物">
+            <span class="pet-prefix">宠物 · </span
+            ><span class="pet-choice">奶蛙</span>
+          </button>
+          <button id="top-weather">选择天气地区</button
+          ><span class="divider"></span><time id="clock"></time>
+        </div>
+      </header>
+      <main id="desktop">
+        <nav
+          class="desktop-icons"
+          id="desktop-icons"
+          aria-label="桌面应用"
+        ></nav>
+        <div class="pet-corner">
+          <span id="pet-bubble" class="pet-bubble hidden" role="status"></span
+          ><button
+            id="desktop-pet"
+            class="desktop-pet"
+            aria-label="小雪人，点击打招呼"
+            title="和小雪人打个招呼"
+          >
+            <span class="naiwa-visual" aria-hidden="true"
+              ><img
+                class="naiwa-idle"
+                src="assets/pets/naiwa-idle.png"
+                alt=""
+                width="118"
+                height="146" /><img
+                class="naiwa-greet"
+                src="assets/pets/naiwa-greet.png"
+                alt=""
+                width="171"
+                height="146"
+            /></span>
+            <canvas
+              id="pet-art"
+              width="40"
+              height="48"
+              aria-hidden="true"
+            ></canvas>
+          </button>
+        </div>
+        <div class="wallpaper-caption">
+          <strong id="scene-label"></strong>
+          <div class="beijing-clock"><time id="beijing-time"></time><small>北京时间</small></div>
+          <p id="desktop-weather" aria-live="polite"></p>
+        </div>
+        <section
+          id="window-weather"
+          class="window utility-window hidden"
+          aria-label="天气"
+          tabindex="-1"
+        >
+          <header class="titlebar">
+            <span>☀ 天气 <small>/ weather.app</small></span>
+            <div class="window-controls">
+              <button data-minimize="weather" aria-label="最小化天气">−</button
+              ><button data-close="weather" aria-label="关闭天气">×</button>
+            </div>
+          </header>
+          <div class="window-body weather-body">
+            <div id="weather-card" class="weather-card"></div>
+            <p
+              id="weather-status"
+              class="status"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <button id="refresh-weather" class="text-button">刷新天气</button>
+            <form id="weather-search">
+              <div class="input-row">
+                <input id="city-query" aria-label="城市名称" placeholder="搜索城市" required minlength="2" />
+                <button class="pixel-button" type="submit">搜索</button>
+                <button class="gps-button" id="gps" type="button">◎ 定位</button>
+              </div>
+            </form>
+            <div id="city-results" class="city-results"></div>
+            <p class="privacy">点击定位后，坐标仅用于本页的 Open-Meteo 天气查询。</p>
+            <div class="weather-settings">
+              <label for="wallpaper-mode">像素壁纸</label
+              ><select id="wallpaper-mode">
+                <option value="auto">跟随实时天气</option>
+                <option value="clear">预览晴天</option>
+                <option value="cloudy">预览阴天</option>
+                <option value="rain">预览雨天</option>
+                <option value="snow">预览雪天</option>
+                <option value="fog">预览雾天</option>
+                <option value="storm">预览雷雨</option>
+                <option value="night">预览夜晚</option>
+              </select>
+            </div>
+            <label class="toggle-row"
+              ><span>减少动态效果</span
+              ><input id="reduce-motion" type="checkbox"
+            /></label>
+            <p class="api-credit">
+              天气数据
+              <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open-Meteo</a
+              >
+              · 地名 GeoNames
+            </p>
+          </div>
+        </section>
+        <section
+          id="window-about"
+          class="window utility-window hidden"
+          aria-label="关于我与联系方式"
+          tabindex="-1"
+        >
+          <header class="titlebar">
+            <span>▣ 关于我 <small>/ contact.txt</small></span>
+            <div class="window-controls">
+              <button data-minimize="about" aria-label="最小化关于我">−</button
+              ><button data-close="about" aria-label="关闭关于我">×</button>
+            </div>
+          </header>
+          <div class="window-body about-body">
+            <canvas
+              data-icon="computer"
+              width="32"
+              height="32"
+              class="about-icon"
+            ></canvas>
+
+            <h2 id="owner"></h2>
+            <p id="about-copy"></p>
+            <div id="contact"></div>
+          </div>
+        </section>
+        <section
+          id="window-music"
+          class="window utility-window hidden"
+          aria-label="音乐"
+          tabindex="-1"
+        >
+          <header class="titlebar">
+            <span>music.app</span>
+            <div class="window-controls"></div>
+          </header>
+          <audio id="music-audio" preload="metadata" hidden></audio>
+          <div class="window-body music-body">
+            <div class="record-art" aria-hidden="true">
+              <div class="record-label">♪</div>
+            </div>
+            <h2 id="track-title"></h2>
+            <p id="track-artist"></p>
+            <p id="music-status" class="status" role="status"></p>
+            <label class="music-progress"
+              ><span class="sr-only">播放进度</span
+              ><input
+                id="music-seek"
+                type="range"
+                min="0"
+                max="100" step="0.01"
+                value="0"
+                disabled
+            /></label>
+            <div class="track-time">
+              <span id="music-elapsed">0:00</span
+              ><span id="music-duration">0:00</span>
+            </div>
+            <div class="music-transport">
+              <button id="music-play" class="pixel-button mint">播放</button
+              ><label
+                >音量
+                <input
+                  id="music-volume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.1"
+              /></label>
+            </div>
+            <div class="music-mode">
+              <label for="music-mode">播放模式</label
+              ><select id="music-mode">
+                <option value="single">单曲循环</option>
+                <option value="sequential">顺序播放</option>
+              </select>
+            </div>
+            <div id="music-library" class="music-library"></div>
+            <label class="pixel-button audio-import" for="music-file"
+              >添加音频到歌单</label
+            ><input
+              id="music-file"
+              type="file"
+              accept="audio/*"
+              multiple
+              class="sr-only"
+            />
+            <p id="music-storage-note" class="privacy">
+              导入的歌曲保存在当前浏览器。
+            </p>
+            <form id="netease-form">
+              <label for="netease-link">网易云歌曲 / 歌单链接</label>
+              <div class="input-row">
+                <input
+                  id="netease-link"
+                  type="url"
+                  placeholder="https://music.163.com/…"
+                  required
+                /><button class="pixel-button">打开网易云</button>
+              </div>
+              <p id="netease-status" class="status" role="status"></p>
+            </form>
+          </div>
+        </section>
+        <section
+          id="window-clock"
+          class="window utility-window hidden"
+          aria-label="时钟"
+          tabindex="-1"
+        >
+          <header class="titlebar">
+            <span>clock.app</span>
+            <div class="window-controls"></div>
+          </header>
+          <div class="window-body clock-body">
+            <div class="clock-tabs" role="tablist" aria-label="时钟功能">
+              <button
+                id="timer-tab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="timer-panel"
+              >
+                倒计时
+              </button>
+              <button
+                id="alarm-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="alarm-panel"
+                tabindex="-1"
+              >
+                闹钟
+              </button>
+            </div>
+            <section
+              id="timer-panel"
+              role="tabpanel"
+              aria-labelledby="timer-tab"
+            >
+              <output id="timer-display" aria-label="剩余时间">00:05:00</output>
+              <div
+                id="timer-presets"
+                class="timer-presets"
+                aria-label="倒计时快捷时长"
+              ></div>
+              <form id="timer-form">
+                <div class="timer-inputs">
+                  <label
+                    >时<input
+                      id="timer-hours"
+                      type="number"
+                      min="0"
+                      max="99"
+                      value="0"
+                      required /></label
+                  ><label
+                    >分<input
+                      id="timer-minutes"
+                      type="number"
+                      min="0"
+                      max="59"
+                      value="5"
+                      required /></label
+                  ><label
+                    >秒<input
+                      id="timer-seconds"
+                      type="number"
+                      min="0"
+                      max="59"
+                      value="0"
+                      required
+                  /></label>
+                </div>
+                <div class="timer-actions">
+                  <button id="timer-start" class="pixel-button mint">
+                    开始</button
+                  ><button
+                    id="timer-pause"
+                    type="button"
+                    class="pixel-button"
+                    disabled
+                  >
+                    暂停</button
+                  ><button id="timer-reset" type="button" class="pixel-button">
+                    重置
+                  </button>
+                </div>
+              </form>
+              <p id="timer-status" class="status" role="status">
+                普通倒计时。如需专注养花，请打开 Garden。
+              </p>
+            </section>
+            <section
+              id="alarm-panel"
+              role="tabpanel"
+              aria-labelledby="alarm-tab"
+              class="hidden"
+            >
+              <form id="alarm-form">
+                <label for="alarm-time">闹钟时间</label>
+                <div class="input-row">
+                  <input id="alarm-time" type="time" required /><button
+                    class="pixel-button mint"
+                  >
+                    添加
+                  </button>
+                </div>
+              </form>
+              <p class="privacy">按设备本地时间，下次到点提醒一次。</p>
+              <div id="alarm-list"></div>
+              <p id="alarm-status" class="status" role="status"></p>
+            </section>
+            <p class="clock-note">请保持页面打开。设备休眠时，提醒可能延迟。</p>
+          </div>
+        </section>
+        <section id="window-watch" class="window hidden" aria-label="钟表" tabindex="-1">
+          <header class="titlebar">
+            <span>钟表.app</span>
+            <div class="window-controls"></div>
+          </header>
+          <div class="watch-face">
+            <canvas id="watch-sky" aria-hidden="true"></canvas>
+            <div class="watch-center">
+              <div id="watch-date"></div>
+              <time id="watch-time">
+                <canvas id="watch-digits" width="152" height="48" aria-hidden="true"></canvas>
+                <span class="sr-only"></span>
+              </time>
+            </div>
+            <div id="watch-tools" role="group" aria-label="钟表选项">
+              <label>
+                <span class="sr-only">钟表风景</span>
+                <select id="watch-scene" aria-label="钟表风景">
+                  <option value="auto">随时间</option>
+                  <option value="day">晨光</option>
+                  <option value="dusk">晚霞</option>
+                  <option value="night">星夜</option>
+                </select>
+              </label>
+              <button type="button" id="watch-focus">
+                <canvas width="16" height="16" aria-hidden="true"></canvas>
+                <span>开始番茄钟</span>
+              </button>
+              <button type="button" id="watch-seconds" aria-pressed="false">显示秒数</button>
+            </div>
+            <div id="watch-tomato" role="timer" hidden>
+              <canvas width="16" height="16" aria-hidden="true"></canvas>
+              <span></span>
+            </div>
+            <span id="watch-status" role="status"></span>
+          </div>
+          <button type="button" id="watch-full" aria-pressed="false">
+            <span aria-hidden="true"></span><strong>全屏</strong>
+          </button>
+        </section>
+        <section id="window-garden" class="window hidden" aria-label="花园" tabindex="-1">
+          <header class="titlebar"><span>Garden</span><div class="window-controls"></div><button id="g-full" title="全屏" aria-label="全屏">⛶</button></header>
+          <div id="garden"></div>
+        </section>
+        <div id="site-windows"></div>
+      </main>
+      <nav id="start-menu" class="start-menu hidden" aria-label="桌面菜单">
+        <div class="launcher-cover">
+          <canvas width="184" height="34" aria-hidden="true"></canvas>
+          <strong>应用</strong>
+        </div>
+        <div id="start-apps"></div>
+        <button id="tidy-icons" hidden>整理桌面图标</button>
+      </nav>
+      <footer class="taskbar">
+        <button class="start-button" id="start" aria-controls="start-menu" aria-expanded="false">
+          <span>✦</span> 开始
+        </button>
+        <button id="focus-task" class="hidden" title="返回花园专注"></button>
+        <div id="app-shortcuts" class="app-shortcuts"></div>
+
+        <button
+          class="show-desktop"
+          id="show-desktop"
+          aria-label="显示桌面"
+          title="显示桌面"
+        >
+          ▱
+        </button>
+        <div class="system-controls">
+          <button id="motion-button" popovertarget="motion-panel" aria-label="壁纸动效速度"></button>
+          <time id="task-clock"></time>
+          <button
+            id="music-toggle"
+            aria-label="播放音乐"
+            aria-pressed="false"
+            title="播放音乐"
+          >
+            ♪ <span class="sr-only">播放</span>
+          </button>
+          <button id="power" aria-label="电源" title="休眠或注销"
+            popovertarget="power-menu" aria-haspopup="menu" aria-controls="power-menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+              <path d="M7 1h2v7H7zM4 3h2v2H4v2H3v4h2v2h6v-2h2V7h-1V5h-2V3h2v1h2v2h1v6h-2v2h-2v1H5v-1H3v-2H1V6h1V4h2z"/>
+            </svg><span>电源</span>
+          </button>
+        </div>
+      </footer>
+      <section popover id="power-menu" role="menu" aria-label="电源">
+        <header aria-hidden="true">
+          <canvas width="184" height="34"></canvas>
+          <strong>电源</strong><span id="power-user"></span>
+        </header>
+        <button id="power-sleep" role="menuitem" aria-labelledby="sleep-label" aria-describedby="sleep-detail">
+          <svg class="pixel-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill="#bc8857" d="M8 4h4v4h2v4h3v2h4v3h-2v2h-3v2H8v-2H5v-2H3V8h2V6h3z"/>
+            <path fill="#ffe49a" d="M8 3h4v2h-2v5h2v3h3v2h6v1h-3v2h-3v1H8v-2H5v-2H4V8h2V6h2z"/>
+            <path fill="#fff9d4" d="M8 3h4v1H9v2H7v2H6v5H4V8h2V6h2zM18 2h1v2h2v1h-2v2h-1V5h-2V4h2zM14 9h2v2h-2zM21 10h1v1h-1z"/>
+          </svg>
+          <span><strong id="sleep-label">休眠</strong><small id="sleep-detail">保留窗口，轻点或按键唤醒</small></span>
+        </button>
+        <button id="power-logout" role="menuitem" aria-labelledby="logout-label" aria-describedby="logout-detail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill="#ffb497" d="M3 3h11v5h-2V5H5v14h7v-3h2v5H3z"/>
+            <path fill="#bf7565" d="M5 5h2v1h2v12H7v1H5z"/>
+            <path fill="#ffd2aa" d="M10 11h8V9h-2V7h2v2h2v2h2v2h-2v2h-2v2h-2v-2h2v-2h-8z"/>
+          </svg>
+          <span><strong id="logout-label">注销</strong><small id="logout-detail">返回登录页，保留本机存档</small></span>
+        </button>
+      </section>
+      <section popover id="motion-panel" aria-label="壁纸动效">
+        <header><strong id="motion-title"></strong><output for="motion-rate" id="motion-value"></output></header>
+        <p id="motion-detail"></p>
+        <input type="range" min="0" max="2" step="0.05" id="motion-rate" aria-labelledby="motion-title">
+        <div id="motion-presets"></div>
+        <label>像素壁纸<select id="motion-scene"></select></label>
+        <button id="motion-resume" class="hidden">关闭「减少动态效果」并恢复动画</button>
+      </section>
+    </div>
+    <dialog id="sleep-screen" aria-label="桌面休眠中">
+      <button id="wake" aria-label="唤醒桌面" autofocus>
+        <span class="sleep-hint">
+          <strong>休眠中</strong>
+          <small>轻点屏幕或按任意键唤醒</small>
+        </span>
+      </button>
+    </dialog>
+    <dialog id="logout-dialog" aria-labelledby="logout-heading" aria-describedby="logout-copy">
+      <form method="dialog">
+        <h2 id="logout-heading">确认注销？</h2>
+        <p id="logout-copy"></p>
+        <div>
+          <button value="cancel" autofocus>取消</button>
+          <button value="logout">确认注销</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      id="clock-alert"
+      class="clock-alert hidden"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="clock-alert-title"
+      aria-describedby="clock-alert-copy"
+    >
+      <div>
+        <span aria-hidden="true">◷</span>
+        <h2 id="clock-alert-title">时间到了</h2>
+        <p id="clock-alert-copy"></p>
+        <button id="clock-dismiss" class="pixel-button mint">知道了</button>
+      </div>
+    </dialog>
+    <section
+      id="lock-screen"
+      class="lock-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-label="桌面登录"
+    >
+      <div class="login-panel">
+        <canvas
+          id="login-avatar"
+          width="32"
+          height="32"
+          aria-hidden="true"
+        ></canvas>
+        <h1 id="login-user">S1N1STER</h1>
+        <div class="boot-choices">
+          <button id="login" class="pixel-button mint"><canvas width="32" height="32" aria-hidden="true"></canvas>游客登录<small>免注册 · 本机存档</small></button>
+          <button id="login-email" class="pixel-button"><canvas width="32" height="32" aria-hidden="true"></canvas>邮箱登录<small>受邀邮箱 · 云同步</small></button>
+        </div>
+        <p id="boot-status" role="status"></p>
+      </div>
+    </section>
+  </body>
+</html>

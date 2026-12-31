@@ -1,0 +1,1713 @@
+#window-garden {
+  width: min(870px, 95%);
+  height: min(690px, 95%);
+  left: max(2%, 50% - 415px);
+  top: max(2%, 50% - 345px);
+  background: #fcf6dd;
+  color: #36483e;
+  container-type: inline-size;
+}
+#g-full {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: 0;
+  font-size: 21px;
+  color: inherit;
+  padding: 4px;
+}
+#window-garden:is(:fullscreen, .immersive) {
+  position: fixed;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: none;
+  border-radius: 0;
+  z-index: 99999 !important;
+}
+@media (max-width: 520px) {
+  #window-garden.window {
+    position: fixed;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: none;
+    z-index: 9999 !important;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+}
+#garden {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#garden,
+#g-widget {
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  --edge: #564438;
+  --cream: #fff7dc;
+  --leaf: #30594c;
+}
+#garden button:not(.g-pot, .desktop-pet),
+#g-widget button,
+#garden input,
+#garden select {
+  font: inherit;
+  color: var(--edge);
+  border: 1px solid #967553;
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: 0 2px #a77650;
+  padding: 6px 10px;
+  cursor: pointer;
+  margin: 3px;
+  min-height: 34px;
+}
+#garden button:not(.g-pot, .desktop-pet):is(:hover, .chosen),
+#g-widget button:hover {
+  background: #cbe9a2;
+}
+#g-sheet header,
+.g-row,
+.g-intro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+#garden canvas,
+#g-widget canvas {
+  image-rendering: pixelated;
+}
+#garden .g-pot {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -81%);
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  touch-action: pan-y;
+}
+#garden .g-pot[data-id] {
+  touch-action: none;
+}
+.g-pot canvas {
+  width: 100%;
+  animation: g-leaf 4s steps(4) infinite;
+  transform-origin: 50% 80%;
+  pointer-events: none;
+}
+.g-pot:hover {
+  filter: brightness(1.18);
+}
+.g-pot:after,
+.g-pot i {
+  content: attr(data-mark);
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #fff599;
+  font-size: 19px;
+  text-shadow: 1px 2px #543636;
+}
+@keyframes g-leaf {
+  50% {
+    transform: skewX(3deg);
+  }
+}
+#g-sheet {
+  position: absolute;
+  right: 86px;
+  top: 8px;
+  bottom: 8px;
+  width: min(324px, 94%);
+  background: #fff8e3;
+  border: 2px solid #674932;
+  box-shadow: 4px 4px #38282555;
+  border-radius: 9px;
+  z-index: 6000;
+  overflow: hidden;
+}
+#g-sheet:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+#g-sheet header {
+  padding: 2px 10px;
+  background: #dce8bc;
+}
+#g-sheet article {
+  overflow: auto;
+  padding: 10px;
+  overscroll-behavior: contain;
+}
+.g-row {
+  padding: 7px 0;
+  border-bottom: 1px dashed #d1bd94;
+}
+.g-intro {
+  justify-content: start;
+}
+.g-intro canvas {
+  width: 88px;
+}
+#g-sheet label {
+  display: grid;
+  grid-template-columns: 40px 1fr 44px;
+  gap: 8px;
+  margin: 8px 0;
+}
+#g-sheet meter {
+  width: 100%;
+  height: 20px;
+}
+#garden input {
+  max-width: 135px;
+}
+#g-toast {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7000;
+  background: #273b34;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 15px;
+  width: max-content;
+  max-width: 90%;
+}
+#g-widget {
+  position: absolute;
+  top: 40%;
+  left: 65%;
+  z-index: 6;
+  background: #fff6dcda;
+  border: 2px solid #8b654b;
+  border-radius: 9px;
+  text-align: center;
+  width: 126px;
+  touch-action: none;
+  color: #493a32;
+}
+#g-widget canvas,
+#g-widget small {
+  display: block;
+  margin: auto;
+  width: 86px;
+}
+#g-widget button {
+  padding: 4px;
+  font-size: 12px;
+}
+#g-widget button:is([data-do="water"], [data-do="open"]) {
+  min-height: 22px;
+  margin: 3px 3px 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 16px;
+  border-radius: 5px;
+  box-shadow: 0 1px #a77650;
+}
+#g-widget .traffic-light.close {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  margin: 0;
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #881c17;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#g-widget .traffic-light.close:is(:hover, :focus-visible) path {
+  opacity: 1;
+}
+#g-confirm {
+  border: 3px solid #554636;
+  border-radius: 12px;
+  background: #fff5db;
+  color: #36483e;
+  max-width: min(420px, 94vw);
+  font: 15px system-ui;
+}
+#g-confirm::backdrop {
+  background: #192d35aa;
+}
+#g-confirm button {
+  background: #d3e8ad;
+  padding: 10px;
+  border: 1px solid #574733;
+  border-radius: 6px;
+  margin: 4px;
+}
+.g-entry {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #d5c6a4;
+}
+.g-entry canvas {
+  grid-row: 1 / 3;
+  width: 54px;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  background: #f5eacb;
+}
+.g-entry-foot {
+  grid-column: 1 / -1;
+}
+.g-entry-title,
+.g-entry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.g-entry-title strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  color: #243f35;
+}
+.g-entry-title strong::before {
+  content: "";
+  width: 6px;
+  height: 16px;
+  background: var(--flower);
+  box-shadow: inset 0 0 0 1px #69532940;
+}
+.g-entry-title span,
+.g-entry-unknown {
+  font-size: 12px;
+  color: #79765f;
+}
+.g-entry-intro,
+.g-entry-unknown {
+  margin-top: 4px;
+}
+.g-entry-foot {
+  margin-top: 8px;
+  align-items: flex-end;
+  font-size: 11px;
+  color: #8a693a;
+}
+.g-entry-stats {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #7d806f;
+  font-variant-numeric: tabular-nums;
+}
+#window-garden.g-quiet *,
+body:has(.g-quiet) .pet-corner * {
+  animation: none !important;
+  transition: none !important;
+}
+.pet-corner.second {
+  right: 4%;
+  bottom: 10%;
+}
+#g-map .pet-corner button {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+
+}
+#g-map .pet-bubble {
+  max-width: 128px;
+  white-space: normal;
+}
+.pet-corner.sleep button,
+.pet-corner.focused button {
+  animation: none !important;
+}
+.pet-corner:is(.sleep,.focused):after,
+.pet-corner.loving:before {
+  content: "Z z";
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  font: bold 19px monospace;
+  color: #fff7c7;
+  text-shadow: 1px 1px #384951;
+}
+.pet-corner.loving:before {
+  content: "♥";
+  color: #ff8c98;
+  left: 2px;
+}
+#g-map .pet-corner {
+  pointer-events: none;
+}
+#g-map .desktop-pet {
+  pointer-events: auto;
+}
+#g-map .pet-bubble {
+  font-size: 14px;
+}
+#garden :focus-visible {
+  outline: 2px solid #428458;
+}
+#g-widget {
+  left: min(65%, 100% - 128px);
+}
+#window-garden {
+  min-height: min(340px, 100%);
+}
+#window-garden:is(.immersive, :fullscreen) .resize-grip {
+  display: none;
+}
+#garden .g-pot[data-mark="✦"]:after {
+  animation: g-shine 2s steps(3) infinite;
+}
+@keyframes g-shine {
+  50% {
+    scale: 1.4;
+    translate: 0 -3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #garden *,
+  #g-widget * {
+    animation: none !important;
+  }
+}
+#g-widget canvas {
+  transform-origin: bottom center;
+  animation: g-leaf 4s steps(4) infinite;
+}
+body:has(.g-quiet) #g-widget canvas {
+  animation: none;
+}
+#window-garden.hidden * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #g-widget canvas {
+    animation: none;
+  }
+}
+#garden {
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  --rail: clamp(40px, 8cqw, 60px);
+}
+#g-map,
+#g-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#g-room {
+  pointer-events: none;
+}
+#g-map {
+  z-index: 0;
+  touch-action: none;
+  user-select: none;
+}
+.g-head,
+#garden footer,
+#g-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.g-head {
+  inset: 10px 12px auto;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.g-wallet,
+#garden #g-time,
+#g-nav,
+#garden footer {
+  background: #263e3bee;
+  color: #fff4cf;
+  box-shadow:
+    0 2px 0 #24283177,
+    inset 0 0 0 1px #f9e7b954;
+  border: 2px solid #203034;
+  border-radius: 12px;
+}
+.g-wallet,
+#garden #g-time {
+  font:
+    bold 14px ui-monospace,
+    monospace;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 16px;
+  white-space: nowrap;
+}
+#garden #g-time {
+  pointer-events: auto;
+  margin: 0;
+  background: #fff1be;
+  color: #443528;
+}
+.g-wallet b {
+  color: #ffda75;
+}
+.g-wallet strong {
+  color: #ccebad;
+}
+#g-nav {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  padding: 5px;
+  gap: clamp(1px, 1cqh, 7px);
+}
+#garden footer {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px;
+}
+#garden :where(#g-nav, footer) > button[data-do] {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid #624533;
+  background: #fff2ce;
+  box-shadow:
+    inset -2px -3px #d6ab71,
+    inset 2px 2px #fffde3;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  height: clamp(32px, 12cqh, 56px);
+  width: clamp(34px, 7cqw, 52px);
+  min-height: 0;
+}
+#garden footer button[data-do] {
+  height: clamp(40px, 13cqh, 62px);
+  width: clamp(44px, 10cqw, 64px);
+}
+#garden :where(footer, #g-nav) img {
+  height: clamp(23px, 7cqh, 31px);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+#garden footer img {
+  height: clamp(28px, 8cqh, 38px);
+}
+#garden :is(#g-nav, footer) button:hover {
+  background: #f6ffc5;
+}
+#garden :is(#g-nav, footer) button.chosen {
+  background: #b7e789;
+  box-shadow: inset 2px 3px #7fa660;
+  outline: 2px solid #f8d56e;
+}
+#garden #g-sync,
+#g-note {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #243d37da;
+  border: none;
+  color: #fff2d6;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  box-shadow: none;
+  min-height: 0;
+  margin: 0;
+  max-width: 23%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#g-note {
+  right: auto;
+  left: 12px;
+  pointer-events: none;
+}
+#g-sheet {
+  top: 56px;
+  right: 88px;
+  bottom: 10px;
+  width: min(340px, 100% - 102px);
+  box-shadow: 0 8px 30px #151c2644;
+}
+#g-sheet header {
+  flex: none;
+  min-height: 40px;
+  padding-left: 15px;
+  font-size: 16px;
+}
+#g-sheet article {
+  min-height: 0;
+  padding: 12px;
+}
+#g-sheet[data-page^="专注"] {
+  right: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(50%, -50%);
+  width: min(360px, 100% - 22px);
+  max-height: calc(100% - 16px);
+  border-radius: 14px;
+}
+#g-sheet[data-page="专注"] article {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  grid-auto-rows: max-content;
+}
+.g-pair,
+.g-custom,
+.g-timer-actions,
+.g-stats {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+#garden #g-sheet[data-page="专注"] article button {
+  margin: 0;
+  font-weight: 600;
+}
+#garden #g-sheet .g-pair [data-do="start"] {
+  background: #385c4b;
+  color: #fff7db;
+  border-color: #233e35;
+  box-shadow: 0 3px #233e35;
+  padding: 12px 2px;
+  font-size: 12px;
+}
+#garden #g-sheet .g-pair [data-v="deep"] {
+  background: #3c5169;
+  box-shadow: 0 3px #283544;
+}
+#garden #g-sheet .g-pair button:hover {
+  filter: brightness(1.15);
+}
+.g-pair strong {
+  display: block;
+  font: bold 30px monospace;
+  margin-bottom: 6px;
+}
+.g-pair small {
+  font: 13px system-ui;
+}
+.g-custom {
+  grid-template-columns: 42px minmax(0,1fr) 42px;
+}
+.g-minute-field {
+  position:relative;
+}
+.g-minute-field span {
+  position:absolute;
+  top:50%;
+  right:12px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  font-size:12px;
+  color:#766a52;
+}
+#garden .g-minute-field #g-min {
+  max-width:none;
+  padding-inline:40px;
+
+}
+#garden #g-min {
+  width: 100%;
+  padding: 3px;
+  margin: 0;
+  appearance: textfield;
+  text-align: center;
+  font: bold 17px monospace;
+  box-shadow: none;
+  background: white;
+}
+#g-min::-webkit-inner-spin-button {
+  appearance: none;
+}
+.g-stats {
+  grid-template-columns: 1fr 1fr 0.8fr;
+  text-align: center;
+  border-top: 1px dashed #ceb586;
+  padding-top: 10px;
+  color: #736447;
+  font-size: 12px;
+}
+.g-stats b {
+  display: block;
+  color: #284b41;
+  font: bold 14px monospace;
+  margin-top: 4px;
+}
+#garden #g-sheet [data-do="history"] {
+  box-shadow: none;
+  color: #396250;
+  background: #edeacb;
+  border: 0;
+}
+.g-running {
+  background: #284c43;
+  color: #f8ecc4;
+  text-align: center;
+  border-radius: 10px;
+  padding: 12px;
+}
+.g-running strong {
+  display: block;
+  font: bold 42px monospace;
+}
+.g-running progress {
+  accent-color: #d0eb8c;
+  width: 92%;
+  height: 10px;
+}
+#garden #g-sheet [data-do="pause"] {
+  background: #c6e896;
+}
+#garden #g-sheet [data-do="end"] {
+  color: #913f2b;
+}
+#g-toast {
+  pointer-events: none;
+}
+#desktop > .pet-corner.placed {
+  right: auto;
+  bottom: auto;
+}
+#desktop > .pet-corner.placed .desktop-pet:not(.pet-hop) {
+  animation: none;
+}
+.pet-corner:before,
+.pet-corner:after {
+  pointer-events: none;
+}
+#g-map .pet-corner {
+  position: absolute;
+  transform-origin: top left;
+  scale: clamp(0.38, min(0.0011 * 100cqw / 1px, 0.0015 * 100cqh / 1px), 0.82);
+  left: 4%;
+  top: 65%;
+  bottom: auto;
+  right: auto;
+  z-index: 1300;
+}
+#g-map .pet-corner.second {
+  left: 72%;
+  top: 68%;
+}
+#g-map .pet-corner.g-placed {
+  left: var(--px);
+  top: var(--py);
+}
+#g-map .g-placed button {
+  animation: none;
+}
+#g-map .g-held button {
+  cursor: grabbing;
+}
+#g-map .g-held {
+  z-index: 1400;
+}
+#g-map .pet-corner img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#garden .g-pot {
+  touch-action: none;
+}
+#garden .g-pot:after {
+  font-size: clamp(10px, 2.2cqw, 19px);
+  pointer-events: none;
+}
+#g-map.equipped,
+#garden #g-map.equipped .g-pot {
+  cursor: none;
+}
+#g-cursor,
+.g-care {
+  position: absolute;
+  z-index: 5500;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#g-cursor {
+  width: 44px;
+  left: 0;
+  top: 0;
+}
+#g-map:has(.g-care) #g-cursor {
+  visibility: hidden;
+}
+.g-care img {
+  width: 56px;
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  transform-origin: 10% 43%;
+  animation: g-pour 0.9s ease-in-out both;
+  image-rendering: pixelated;
+}
+.g-care i {
+  position: absolute;
+  left: 2px;
+  top: -48px;
+  width: 5px;
+  height: 8px;
+  background: #68d6ff;
+  box-shadow:
+    inset 2px 2px #defaff,
+    1px 1px #2375af;
+  opacity: 0;
+  animation: g-drip 0.44s 0.18s linear forwards;
+}
+.g-care i:nth-child(3) {
+  animation-delay: 0.28s;
+  left: -3px;
+}
+.g-care i:nth-child(4) {
+  animation-delay: 0.38s;
+  left: 7px;
+}
+.g-care i:nth-child(5) {
+  animation-delay: 0.47s;
+  left: -6px;
+}
+.g-care.action-1 i {
+  background: #ffdd4f;
+  box-shadow: 0 0 5px #fff849;
+  height: 5px;
+}
+.g-care.action-2 img {
+  animation: g-snip 0.3s steps(3) 3;
+}
+@keyframes g-pour {
+  0%,
+  100% {
+    transform: translateY(-8px);
+  }
+  28%,
+  70% {
+    transform: rotate(-47deg);
+  }
+}
+@keyframes g-drip {
+  0% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    translate: -4px 42px;
+  }
+  100% {
+    opacity: 0;
+    translate: -6px 48px;
+  }
+}
+@keyframes g-snip {
+  50% {
+    rotate: 20deg;
+    translate: -15px 15px;
+  }
+}
+@container (max-width:620px) {
+  #garden #g-sync,
+  #g-note {
+    bottom: 3px;
+    font-size: 10px;
+    padding: 2px 5px;
+    max-width: 45%;
+  }
+  #garden footer {
+    bottom: 24px;
+  }
+  .g-head {
+    inset: 7px 7px auto;
+  }
+  .g-wallet,
+  #garden #g-time {
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 9px;
+  }
+  #g-nav {
+    right: 6px;
+    padding: 3px;
+  }
+  #g-sheet {
+    right: 55px;
+    width: calc(100% - 62px);
+  }
+}
+@container (max-height:465px) {
+  #garden #g-nav button span,
+  #garden footer button span {
+    display: none;
+  }
+  #garden :is(#g-nav, footer) button[data-do] {
+    height: clamp(30px, 10cqh, 40px);
+  }
+  #garden :is(#g-nav, footer) img {
+    height: 25px;
+  }
+  #garden #g-sheet[data-page="专注"] article {
+    gap: 6px;
+    padding: 8px;
+  }
+  #garden #g-sheet .g-pair [data-do="start"] {
+    padding: 5px 2px;
+  }
+  .g-pair strong {
+    font-size: 23px;
+    margin-bottom: 0;
+  }
+  .g-stats {
+    padding-top: 4px;
+  }
+}
+@container (max-height:345px) {
+  #garden #g-sheet[data-page="专注"] .g-stats {
+    display: none;
+  }
+  #g-nav {
+    gap: 1px;
+  }
+  #garden #g-sheet[data-page="专注"] article {
+    gap: 4px;
+  }
+}
+#garden #g-sheet[data-page="盆栽"] {
+  inset: 50% 88px auto auto;
+  transform: translateY(-50%);
+  width: min(300px, 100% - 16px);
+  border-radius: 12px;
+}
+#garden #g-sheet[data-page="盆栽"] header {
+  min-height: 30px;
+  padding: 2px 9px 2px 14px;
+  font-size: 13px;
+}
+#garden #g-sheet[data-page="盆栽"] header button {
+  min-height: 28px;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0 6px;
+  font-size: 18px;
+}
+#g-sheet[data-page="盆栽"] article {
+  font-size: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 6px;
+}
+#g-sheet .g-intro {
+  gap: 9px;
+  line-height: 1.6;
+  color: #756b52;
+}
+#g-sheet .g-intro h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #314f43;
+}
+#g-sheet .g-intro canvas {
+  width: 46px;
+  background: #f6e9c6;
+  border-radius: 8px;
+}
+.g-meters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 14px;
+}
+#g-sheet .g-meters label {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 25px 1fr 31px;
+  gap: 4px;
+  align-items: center;
+  text-align: right;
+  font-size: 12px;
+}
+#g-sheet .g-meters meter {
+  height: 13px;
+  min-width: 0;
+}
+.g-meters meter::-webkit-meter-optimum-value {
+  background: #71ac65;
+}
+.g-meters label:first-child meter::-webkit-meter-optimum-value {
+  background: #569fc4;
+}
+.g-meters label:nth-child(2) meter::-webkit-meter-optimum-value {
+  background: #dc9b4a;
+}
+.g-ages,
+.g-plant-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.g-ages {
+  color: #70624c;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px dashed #cdb993;
+  padding-bottom: 7px;
+}
+.g-plant-actions {
+  margin-top: -5px;
+}
+#garden .g-plant-actions button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 5px;
+  margin: 0;
+  color: #68674f;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#garden .g-plant-actions button[data-do="pin"] {
+  font-weight: 650;
+  color: #236048;
+}
+#garden .g-plant-actions button:hover,
+#garden .g-plant-actions button:focus-visible {
+  background: #e4ebcf;
+}
+#g-map.dense .pet-corner:not(.g-placed) {
+  top: auto;
+  bottom: 0;
+  transform-origin: bottom left;
+  left: 2%;
+  scale: 0.5;
+}
+#g-map.dense .pet-corner.second:not(.g-placed) {
+  left: 81%;
+  bottom: 5%;
+}
+@container (max-width:440px) {
+  #garden #g-sheet[data-page="盆栽"] {
+    right: 50%;
+    transform: translate(50%, -50%);
+  }
+  #g-map.dense .pet-corner:not(.g-placed) {
+    scale: 0.4;
+    bottom: 4%;
+  }
+}
+@container (max-height:350px) {
+  #g-sheet[data-page="盆栽"] article {
+    gap: 4px;
+    padding: 6px 10px 8px;
+  }
+  #g-sheet .g-intro canvas {
+    width: 38px;
+  }
+}
+
+/* Companion picker, independent of the Garden window. */
+#pet-picker {
+  position: fixed;
+  inset: 50px 12px auto auto;
+  margin: 0;
+  max-height: calc(100dvh - 65px);
+  width: min(322px, 100vw - 24px);
+  padding: 10px 14px;
+  background: #203438f7;
+  color: #fff7da;
+  border: 1px solid #8aa68a80;
+  border-radius: 16px;
+  box-shadow: 0 10px 36px #11192c66;
+  font: 14px system-ui;
+}
+#pet-picker header,
+#pet-picker label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#pet-picker header {
+  justify-content: space-between;
+  font-size: 16px;
+  padding: 3px 3px 8px;
+}
+#pet-picker header button {
+  background: none;
+  color: inherit;
+  border: 0;
+  font-size: 20px;
+  padding: 0 6px;
+}
+#pet-picker label {
+  border-top: 1px solid #8da48c40;
+  padding: 4px 0;
+}
+#pet-picker img,
+.pet-setting .g-thumb img {
+  object-fit: contain;
+  width: 46px;
+  height: 50px;
+  image-rendering: pixelated;
+}
+#pet-picker img[src*="naiwa"],
+.pet-setting .g-thumb img[src*="naiwa"] {
+  image-rendering: auto;
+}
+#pet-picker small {
+  display: block;
+  color: #ffa9a2;
+  font-size: 12px;
+}
+#pet-picker select {
+  margin-left: auto;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  background: #324c4d;
+  color: #d5f5cd;
+  border: 1px solid #56736e;
+}
+#pet-picker select:has(option:first-child:checked) {
+  color: #afbeb9;
+  background: transparent;
+}
+#pet-picker p,
+.pet-help {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 7px 0;
+  color: #c2d2c2;
+}
+.pet-help {
+  color: #60705b;
+}
+#pet-exit {
+  position: fixed;
+  pointer-events: none;
+  padding: 7px 11px;
+  white-space: nowrap;
+  color: #ffefd1;
+  background: #213634f5;
+  border: 1px solid #f3edd585;
+  box-shadow: 0 3px 8px #12262b45;
+  border-radius: 10px;
+  font: 600 13px system-ui;
+  z-index: 100001;
+}
+#pet-portal {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100002;
+}
+#pet-portal * {
+  pointer-events: none !important;
+}
+#pet-portal .pet-corner {
+  position: absolute !important;
+  right: auto;
+  bottom: auto;
+  transform-origin: top left;
+  scale: var(--lift-scale);
+  filter: drop-shadow(0 5px 3px #19303140);
+}
+#pet-portal .desktop-pet {
+  animation: none !important;
+}
+#pet-exit {
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+#pet-exit.hot {
+  background: #d1efab;
+  color: #274d43;
+}
+body.carrying-pet,
+body.carrying-pet * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+#g-map.pet-target {
+  box-shadow: inset 0 0 0 3px #cef79e;
+}
+#g-map.pet-target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 3px #cef79e,
+    inset 0 0 24px #aafa8755;
+  pointer-events: none;
+  z-index: 5600;
+}
+#desktop > .pet-corner[data-companion="cat"]:not(.placed) {
+  right: 4%;
+  bottom: 46%;
+}
+#desktop > .pet-corner[data-companion="dog"]:not(.placed) {
+  right: 33%;
+  bottom: 6%;
+}
+#desktop > .pet-corner[data-companion="bunny"]:not(.placed) {
+  right: 48%;
+  bottom: 17%;
+}
+#desktop > .pet-corner[data-companion="hamster"]:not(.placed) {
+  right: 4%;
+  bottom: 70%;
+}
+#desktop > .pet-corner[data-companion="penguin"]:not(.placed) {
+  right: 62%;
+  bottom: 8%;
+}
+#g-map
+  .pet-corner[data-companion]:not(.g-placed):not(.second):not(
+    [data-companion="naiwa"]
+  ) {
+  left: var(--home-x);
+  top: var(--home-y);
+  bottom: auto;
+  transform-origin: top left;
+
+}
+[data-companion="cat"] {
+  --home-x: 3%;
+  --home-y: 33%;
+}
+[data-companion="dog"] {
+  --home-x: 74%;
+  --home-y: 37%;
+}
+[data-companion="bunny"] {
+  --home-x: 19%;
+  --home-y: 78%;
+}
+[data-companion="hamster"] {
+  --home-x: 60%;
+  --home-y: 8%;
+}
+[data-companion="penguin"] {
+  --home-x: 32%;
+  --home-y: 8%;
+}
+@media (max-width: 520px) {
+  #desktop > .pet-corner:not(.placed)[data-companion="cat"] {
+    right: 36%;
+    bottom: clamp(8%, 100% - 468px, 36%);
+  }
+  #desktop > .pet-corner:not(.placed)[data-companion="dog"] {
+    right: 42%;
+    bottom: 7%;
+  }
+  #desktop > .pet-corner:not(.placed)[data-companion="hamster"] {
+    right: 3%;
+    bottom: 64%;
+  }
+  #desktop > .pet-corner:not(.placed)[data-companion="bunny"] {
+    right: 2%;
+    bottom: 80%;
+  }
+  #desktop > .pet-corner:not(.placed)[data-companion="penguin"] {
+    right: 71%;
+    bottom: 11%;
+  }
+}
+@container (max-width:520px) {
+  [data-companion="cat"] {
+    --home-x: 5%;
+    --home-y: 23%;
+  }
+  [data-companion="dog"] {
+    --home-x: 68%;
+    --home-y: 27%;
+  }
+  [data-companion="bunny"] {
+    --home-x: 20%;
+    --home-y: 77%;
+  }
+}
+#garden .g-pot canvas {
+  transition:
+    scale 0.18s,
+    filter 0.18s;
+}
+#garden .g-pot.lifting canvas {
+  scale: 1.07;
+  filter: drop-shadow(0 6px 2px #4f301f44);
+}
+/* Filled and empty targets share one hit box; sprites do not stretch the button. */
+#garden .g-pot canvas {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  display: block;
+}
+
+.pet-spark {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  background: #fff7bc;
+  box-shadow:
+    0 -4px #fdda77,
+    0 4px #fdda77,
+    4px 0 #ffe99a,
+    -4px 0 #ffe99a;
+}
+#garden.has-tool #g-map .pet-corner button {
+  pointer-events: none;
+}
+
+/* Inventory keeps the balance and category visible while the list scrolls. */
+#garden #g-sheet:is([data-page="商店"],[data-page="背包"],[data-page="成就"],[data-page="伙伴"]) {
+  container-type: inline-size;
+  bottom:auto;
+  max-height:calc(100% - 66px);
+  background:#fff8e5;
+}
+#garden #g-sheet:is([data-page="商店"],[data-page="背包"],[data-page="成就"],[data-page="伙伴"]) header {
+  min-height:38px;
+  padding:3px 8px 3px 13px;
+}
+#garden #g-sheet:is([data-page="商店"],[data-page="背包"],[data-page="成就"],[data-page="伙伴"]) header button {
+  box-shadow:none;
+  min-height:28px;
+  padding:2px 7px;
+  background:transparent;
+  border:0;
+  margin:0;
+}
+#g-count {
+  margin-left:auto;
+  color:#466042;
+  font-size:12px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+#g-sheet[data-page="商店"] #g-count {color:#82501e}
+#g-categories:not([hidden]){
+  display:flex;
+  gap:4px;
+  padding:8px 10px 6px;
+  border-bottom:1px solid #e8dbb9;
+  background:#f9efd5;
+}
+#garden #g-categories button {
+  flex:1;
+  margin:0;
+  padding:3px;
+  background:transparent;
+  color:#69624f;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:none;
+  min-height:29px;
+  border:1px solid transparent;
+}
+#garden #g-categories button:hover {background:#f0e4bd}
+#garden #g-categories button[aria-pressed="true"] {
+  background:#38624f;
+  color:#fffadd;
+  border-color:#305443;
+}
+#g-sheet :is(article[data-tab="商店"],article[data-tab="背包"],article[data-tab="成就"],article[data-tab="伙伴"]){
+  padding:2px 12px 5px;
+  scrollbar-width:thin;
+  scrollbar-color:#cbb591 transparent;
+}
+.g-stock {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  color:#294c3e;
+  font-variant-numeric:tabular-nums;
+}
+.g-stock+.g-stock{border-top:1px solid #ecdfc1}
+.g-thumb {
+  display:grid;
+  place-items:center;
+  height:44px;
+  background:#f6ebcb;
+  border-radius:8px;
+  box-shadow:inset 0 1px 2px #b3894d30;
+}
+.g-thumb img,.g-stock-empty img{width:36px;image-rendering:pixelated}
+.g-thumb canvas{width:40px;height:43px}
+.g-stock strong {font-size:14px;font-weight:700}
+.g-stock small,.g-stock-note,.g-odds {
+  color:#756c57;
+  font-size:11.5px;
+  line-height:1.55;
+}
+.g-stock small { display:block;margin-top:2px;text-wrap:balance }
+.g-stock em {font-style:normal;color:#ac5925;white-space:nowrap}
+#garden #g-sheet .g-stock button,#garden #g-sheet .g-stock-empty button{
+  margin:0 0 2px;
+  min-height:30px;
+  min-width:55px;
+  font-size:13px;
+  font-weight:650;
+  padding:4px 9px;
+  color:#fffce8;
+  background:#40745b;
+  border-color:#305944;
+  box-shadow:0 2px #254c3a;
+}
+#garden #g-sheet .g-stock button.g-price {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:64px;
+  background:#ffe29a;
+  border-color:#cd9345;
+  box-shadow:0 2px #ae7337;
+  color:#673b19;
+}
+.g-price img{width:17px;image-rendering:pixelated}
+#garden #g-sheet .g-stock button:hover {filter:brightness(1.06)}
+#garden #g-sheet .g-stock button:active {transform:translateY(1px);box-shadow:none}
+.g-stock-state {font-size:12px;font-weight:650;color:#41644e;max-width:32cqw;text-align:right;overflow-wrap:anywhere}
+.g-odds,.g-stock-note {
+  margin:4px 0 6px;
+  padding:8px 11px;
+  background:#f6edd5;
+  border-radius:7px;
+}
+.g-odds {display:grid;grid-template-columns:1fr 1fr;column-gap:15px;row-gap:3px}
+.g-odds strong {grid-column:1/-1;color:#574b38}
+.g-odds span {display:flex;justify-content:space-between;align-items:center}
+.g-odds b {color:#795125}
+.g-stock-empty{display:grid;justify-items:center;gap:9px;padding:20px 0}
+@container (max-width:285px) {
+  .g-stock {grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding:6px 0}
+  .g-thumb {height:37px}
+  .g-thumb canvas{width:34px;height:37px}
+  .g-thumb img{width:30px}
+  .g-stock strong{font-size:13px}
+  .g-stock small{font-size:11px}
+  #garden #g-sheet .g-stock button.g-price{min-width:50px;padding:4px 6px}
+  .g-odds {column-gap:10px;padding:7px}
+}
+
+.g-award.locked .g-thumb {
+  filter:grayscale(1);
+  opacity:.7;
+}
+.g-award.earned .g-thumb {background:#ffedb9}
+.g-award .g-gift {color:#916024}
+.g-award small {margin-top:1px}
+.g-progress {
+  text-align:right;
+  font-size:12px;
+  font-weight:600;
+  color:#736a58;
+}
+.g-progress progress {
+  display:block;
+  margin:4px 0 0 auto;
+  width:60px;
+  height:6px;
+  accent-color:#518660;
+}
+.g-progress b {color:#367457}
+.g-progress small {font-size:10px;font-weight:400}
+.pet-setting .g-thumb img {width:39px;height:43px}
+.pet-setting em {color:#bf5552;font-size:12px}
+#garden .pet-setting select {
+  display:block;
+  max-width:100%;
+  padding:2px 3px;
+  border-color:#d7c69f;
+  color:#5c6150;
+  background:#fff9e9;
+  min-height:25px;
+  margin:2px 0;
+  font-size:12px;
+  box-shadow:none;
+}
+#garden #g-sheet .pet-setting button.g-feed {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 7px;
+  font-size:12px;
+  min-height:31px;
+}
+.g-feed img {width:18px;image-rendering:pixelated}
+.g-feed span {display:flex;align-items:center;color:#ffdf87;gap:2px}
+.g-feed span img {width:14px}
+@container (max-width:285px) {
+  .g-award .g-thumb img, .pet-setting .g-thumb img {width:33px;height:auto}
+  .g-progress progress {width:49px}
+  .g-progress {font-size:11px}
+  .g-award small {text-wrap:pretty}
+  #garden #g-sheet .pet-setting button.g-feed {gap:2px;padding:4px 5px}
+  .g-feed > img {display:none}
+}
+
+.desktop-pet { -webkit-touch-callout:none; }
+.pet-bond {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font:600 12px/1.45 system-ui;
+  color:#b4474b;
+  white-space:nowrap;
+}
+.pet-bond progress {
+  appearance:none;
+  display:block;
+  height:7px;
+  width:54px;
+  min-width:0;
+  border:0;
+  background:#eadbc0;
+  border-radius:6px;
+  overflow:hidden;
+  accent-color:#dc6966;
+}
+.pet-bond progress::-webkit-progress-bar {background:#eadbc0}
+.pet-bond progress::-webkit-progress-value {background:#dc6966;border-radius:6px}
+.pet-bond progress::-moz-progress-bar {background:#dc6966}
+#pet-picker .pet-bond {color:#ffa9a2}
+#pet-picker .pet-bond progress {width:41px}
+#pet-picker .pet-bond progress::-webkit-progress-bar {background:#50635c}
+#pet-card {
+  position:fixed;
+  inset:auto;
+  margin:0;
+  width:min(244px,calc(100vw - 12px));
+  max-height:calc(100dvh - 12px);
+  color:#304e41;
+  border:2px solid #694e36;
+  border-radius:12px;
+  background:#fff8e5;
+  padding:0 13px 13px;
+  box-shadow:0 4px #49382955,0 8px 24px #18201733;
+  font:14px/1.4 system-ui,sans-serif;
+}
+#pet-card header, #pet-card .pet-goal,#pet-card .pet-actions,#pet-card button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+}
+#pet-card header {
+  padding:4px 8px 5px 10px;
+  margin:0 -13px 10px;
+  background:#dce8bc;
+}
+#pet-card img {image-rendering:pixelated;width:17px}
+#pet-card header img {width:34px;height:40px;object-fit:contain}
+#pet-card header img[src*="naiwa"] {image-rendering:auto}
+#pet-card header strong{font-size:16px}
+#pet-card .balance {margin-left:auto;font-size:12px;color:#775026}
+#pet-card button {
+  cursor:pointer;
+  font:600 13px system-ui;
+  border:0;
+  background:transparent;
+  color:inherit;
+  padding:5px;
+}
+#pet-card header button {font-size:17px}
+#pet-card .pet-goal {font-size:13px}
+#pet-card small {font-size:11px;color:#766950}
+#pet-card .pet-bond {margin:5px 0 11px;gap:10px;font-size:13px}
+#pet-card progress {height:9px;flex:1}
+#pet-card .pet-actions button {
+  justify-content:center;
+  gap:4px;
+  min-height:34px;
+  border-radius:6px;
+  flex:1;
+  background:#f1e5c4;
+  box-shadow:0 2px #bf9e6f;
+}
+#pet-card .pet-actions .meal {
+  flex:1.35;
+  background:#38694f;
+  color:#fff8d9;
+  box-shadow:0 2px #264434;
+}
+#pet-card button:hover {filter:brightness(1.09)}
+#pet-card button:active {transform:translateY(1px)}
+#pet-card output:not([hidden]) {display:block;text-align:center;font-size:12px;margin-top:10px}
+
+#desktop .pet-corner[data-companion] .desktop-pet:not(.pet-hop) {
+  animation:none;
+}
+#g-map.dense .pet-corner.g-placed {
+  scale:0.5;
+}
+.pet-corner.walking .desktop-pet :is(canvas,.naiwa-visual) {
+  animation: pet-stride .32s steps(3) infinite;
+}
+@keyframes pet-stride {
+  50% { translate:0 -3px; rotate:2deg; }
+}
+@container (max-width:440px) {
+  #g-map.dense .pet-corner.g-placed {scale:0.4}
+}
+/* Keep the pointer target steady while the sprite leans toward the plant. */
+#g-map [data-play="left"] {--lean:-8deg;--reach:-6%}
+#g-map [data-play="right"] {--lean:8deg;--reach:6%}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.reduced) #g-map .pet-corner[data-play]:not(.focused,.sleep) .desktop-pet :is(canvas,.naiwa-visual) {
+    transform-origin:50% 92%;
+    animation:pet-play 3.6s steps(4,end) infinite;
+  }
+}
+@keyframes pet-play {
+  0%,12%,44%,62%,81%,100% {translate:0 0; rotate:0deg}
+  22%,33% {translate:var(--reach) 1px;rotate:var(--lean)}
+  68% {translate:0 -7px;rotate:var(--lean)}
+  75% {translate:0 -2px;rotate:0deg}
+}
+#garden #g-award-wall button {
+  position:absolute;
+  z-index:1100;
+  transform:translateX(-50%);
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  min-height:0;
+  box-shadow:none;
+  cursor:pointer;
+  filter:drop-shadow(1px 2px 0 #20362e52);
+}
+#g-award-wall button::before {
+  content:"";
+  display:block;
+  width:10%;
+  margin:0 auto;
+  aspect-ratio:1/1.8;
+  background:#754326;
+  border-left:1px solid #ffe399;
+}
+#g-award-wall img {display:block;width:100%;image-rendering:pixelated}
+#garden #g-award-wall button:hover {filter:brightness(1.12) drop-shadow(0 2px 3px #f9df86aa)}
+#garden.has-tool #g-award-wall {pointer-events:none}
+
+/* Keep a short planting list close to the selected bed. */
+#garden #g-sheet[data-page="种植"] {
+  top: 50%;
+  bottom: auto;
+  right: 50%;
+  transform: translate(50%, -50%);
+  width: min(320px, 100% - 24px);
+  max-height: calc(100% - 20px);
+  background: #fff8e5;
+}
+#garden #g-sheet[data-page="种植"] article { padding: 4px 14px 8px; }
+#garden #g-sheet[data-page="种植"] small { color: #706348; font-size: 13px; }
+#garden #g-sheet[data-page="种植"] button[data-do="close"] {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  font-size: 18px;
+}
+#garden #g-sheet[data-page="种植"] .g-stock-empty button[data-do="close"] { font-size: 14px; }
+#garden #g-sheet[data-page="种植"] button:not([data-do="close"]) { min-height: 42px; padding-inline: 14px; }
+#garden #g-sheet .g-stock button.g-price:disabled {
+  background: #efe6cd;
+  border-color: #c0aa86;
+  color: #695a46;
+  cursor: default;
+  box-shadow: none;
+}
+.g-shortfall { color: #954526; font-weight: 600; }
+@media (max-width:520px), (pointer: coarse) {
+  .window-controls .traffic-light { width: 38px; height: 40px; }
+  .window-controls { top: 0; left: 3px; }
+  .window-controls .traffic-light path { opacity: 1; }
+  #garden :is(#g-nav, footer) button[data-do] { min-width: 44px; }
+  #garden #g-sheet header button[data-do="close"] { min-width: 40px; min-height: 38px; }
+  #garden #g-sheet .g-stock button { min-height: 40px; }
+  #garden #g-sheet .g-plant-actions button { min-height: 36px; }
+  #garden #g-sheet #g-categories button { min-height: 36px; }
+  #g-full { min-width: 40px; right: 2px; }
+}
+@media (max-width:520px) {
+  #window-garden [data-maximize] { display: none; }
+  #g-widget { top: min(390px, 100% - 166px); }
+  #garden #g-sync, #g-note { font-size: 12px; }
+  #garden footer { bottom: 29px; }
+}
+
+.g-wallet b { display: inline-flex; align-items: center; gap: 4px; }
+.g-wallet img { width: 19px; height: 19px; image-rendering: pixelated; }
+#g-note:empty { display: none; }
+.g-focus-hint { text-align: center; color: #43624f; font-size: 13px; }
+.g-end-copy { color: #72422f; font-size: 14px; line-height: 1.65; }
+#garden #g-sheet [data-do="confirmEnd"] {
+  color: #7d321c;
+  background: #ffddbd;
+  border-color: #ac6945;
+}
+#garden #g-sheet [data-do="cancelEnd"] { background: #d9ebac; }
+#garden #g-sheet article[aria-busy] .g-stock button { opacity: .6; cursor: wait; }
+#g-sheet .g-stash { text-align: right; border-top: 1px solid #e8dbb9; }
+#garden #g-sheet[data-page="种植"] .g-stash button[data-do="close"] {
+  color: #355947;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container (max-height:465px) {
+  .g-focus-hint { display: none; }
+}
+@media (max-width:520px), (pointer:coarse) {
+  #g-widget .traffic-light.close { width: 40px; min-height: 40px; left: -3px; top: -5px; }
+  #g-widget .traffic-light.close path { opacity: 1; }
+  #garden #g-sync { min-height: 24px; overflow: visible; max-width: 48%; }
+  #garden #g-sync::before { content:""; position:absolute; inset:-10px 0; }
+  #garden #g-sheet[data-page="种植"] .g-stock-empty button { min-height: 44px; }
+}

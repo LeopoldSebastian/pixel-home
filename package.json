@@ -1,0 +1,25 @@
+{
+  "name": "pixel-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs src",
+    "preview": "node serve.mjs dist",
+    "deploy": "node build.mjs && wrangler deploy --config wrangler.jsonc --keep-vars",
+    "test": "node --test",
+    "test:d1": "node tests/d1.mjs",
+    "test:browser": "node tests/boot.mjs && node tests/power.mjs && node tests/pixel-clock.mjs && node tests/desktop-drag.mjs && node tests/roam.mjs && node tests/beijing.mjs && node tests/awards.mjs && node tests/inventory.mjs && node tests/pets.mjs && node tests/motion.mjs && node tests/catalog.mjs && node tests/controls.mjs && node tests/browser.mjs && node tests/regression.mjs",
+    "build:functions": "wrangler pages functions build --outfile=.wrangler/garden.js"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "wrangler": "^4.177.0",
+    "miniflare": "5.20261217.1"
+  }
+}
